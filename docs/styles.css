@@ -1,0 +1,265 @@
+:root {
+  color-scheme: dark;
+  --black: #120b12;
+  --ink: #f8ecf3;
+  --muted: #dac8d3;
+  --pink: #f4b7ce;
+  --line: #dba0ba4d;
+  --panel: #1c101fee;
+  font: 16px/1.6 system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--black); }
+
+body { margin: 0; color: var(--ink); }
+
+a { color: var(--pink); text-underline-offset: .25em; }
+
+a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+
+.city {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background:
+    linear-gradient(175deg, #17102135, #09060a0d 48%, #120a126b),
+    var(--black) url("./assets/night-city.webp") 60% 45% / cover no-repeat;
+}
+
+.city-light {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 72% 19%, #d959ed49, transparent 44%),
+    radial-gradient(ellipse at 73% 75%, #ff613755, transparent 39%);
+  mix-blend-mode: screen;
+  animation: city-light 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.rain {
+  position: absolute;
+  inset: -13%;
+  background: repeating-linear-gradient(106deg, transparent 0 38px, #cadfff26 39px, transparent 40px 67px);
+  mask-image: radial-gradient(ellipse at 61% 32%, #000, transparent 72%);
+  will-change: transform, opacity;
+}
+
+.rain-far { animation: rain 5.8s linear infinite; }
+
+.rain-near {
+  inset: -17%;
+  background-size: 83% 100%;
+  animation: rain 3.7s linear -1.8s infinite;
+}
+
+@keyframes city-light {
+  0%, 100% { transform: translate3d(-2%, -1%, 0); opacity: .30; }
+  50% { transform: translate3d(3%, 2%, 0); opacity: .82; }
+}
+
+@keyframes rain {
+  0% { transform: translate3d(2.4%, -4%, 0); opacity: 0; }
+  21%, 82% { opacity: .49; }
+  100% { transform: translate3d(-2.2%, 6%, 0); opacity: 0; }
+}
+
+.shell {
+  position: relative;
+  max-width: 997px;
+  width: calc(100% - 40px);
+  margin-inline: auto;
+}
+
+.topbar {
+  min-height: 77px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-shadow: 0 1px 12px #150b16;
+}
+
+.wordmark { font-size: 1.02rem; font-weight: 720; }
+
+.topbar a { color: var(--ink); text-decoration: none; }
+
+.topbar a:hover { color: var(--pink); }
+
+.topbar nav { display: flex; gap: clamp(12px, 3vw, 28px); font-size: .9rem; }
+
+.topbar nav span { color: var(--pink); }
+
+.frame {
+  padding: clamp(15px, 2.75vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(166deg, #1512249c, #271727e2 36%, #351821e7 65%, #1e1017ef 100%);
+  box-shadow: 0 18px 75px #110a1269;
+}
+
+.hero {
+  aspect-ratio: 843 / 254;
+  background: url("./assets/portrait.webp") center / cover;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.section { margin-top: 26px; }
+
+.section + .section {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+h1, h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+  line-height: 1.18;
+  letter-spacing: -.022em;
+}
+
+h3 { font-size: 1.12rem; line-height: 1.25; }
+
+p { color: var(--muted); }
+
+p + p { margin-top: 10px; }
+
+strong { color: var(--ink); }
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 22px;
+  margin-top: 7px;
+}
+
+.workspace {
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent),
+    linear-gradient(180deg, transparent, #000 6%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+.focus-grid, .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.focus-grid > div, .project {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #261824ce;
+}
+
+.focus-grid dt { color: #f4c1e2; font-weight: 700; }
+
+.focus-grid dd { color: var(--muted); font-size: .9rem; }
+
+.stack-heading { margin: 18px 0 9px; }
+
+.toolkit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit li {
+  padding: 3px 8px;
+  border: 1px solid #c991b047;
+  border-radius: 4px;
+  background: #342037d9;
+  color: #f6dcea;
+  font: .75rem/1.4 ui-monospace, Menlo, monospace;
+}
+
+.projects {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 14px 14px;
+  border-radius: 9px;
+  background: #27131d url("./assets/waterfront.webp") center / cover no-repeat;
+}
+
+.projects > h2 { padding-left: 2px; text-shadow: 0 2px 14px #180f16; }
+
+.project { display: flex; flex-direction: column; background: var(--panel); }
+
+.project h3 { margin-bottom: 8px; color: #ffd0d8; }
+
+.project p { font-size: .9rem; }
+
+.flow {
+  position: relative;
+  overflow: hidden;
+  padding: 13px 0 8px;
+  margin-top: auto;
+  color: #f7dce6;
+  font: .81rem/1.6 ui-monospace, Menlo, monospace;
+}
+
+.flow::before, .flow::after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  height: 2px;
+}
+
+.flow::before { inset-inline: 0; background: #985468; }
+
+.flow::after {
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, #ffc4cf 75%, #ffbf94);
+  animation: travel 4.8s ease-in-out infinite;
+}
+
+.project:nth-child(2) .flow::after { animation-delay: -1.6s; }
+
+@keyframes travel {
+  from { transform: translate3d(-106%, 0, 0); }
+  to { transform: translate3d(293%, 0, 0); }
+}
+
+.footer { display: flex; gap: 24px; padding: 19px 1px 31px; font-size: .88rem; }
+
+@media (max-width: 620px) {
+  .shell { width: calc(100% - 22px); }
+  .topbar { min-height: 60px; gap: 9px; }
+  .topbar nav { gap: 12px; font-size: .82rem; }
+  .frame { border-radius: 12px; }
+  .about, .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .about { gap: 12px; }
+  .workspace { max-width: 430px; justify-self: center; }
+  .city { background-position: 70% center; }
+}
+
+@media (max-width: 390px) {
+  .focus-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-light, .rain, .flow::after { animation: none; }
+  .city-light { opacity: .38; }
+  .rain { opacity: 0; }
+  .flow::after { opacity: 0; }
+}

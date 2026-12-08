@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Володи Хоменко. Go, C++, очереди, конкурентность и изоляция выполнения.">
+  <meta name="theme-color" content="#170e17">
+  <title>Володя Хоменко · Go Backend Developer</title>
+  <link rel="preload" href="./assets/night-city.webp" as="image">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="city" aria-hidden="true">
+    <div class="city-light"></div>
+    <div class="rain rain-far"></div>
+    <div class="rain rain-near"></div>
+  </div>
+
+  <header class="topbar shell">
+    <a class="wordmark" href="#top">Volodya Khomenko</a>
+    <nav aria-label="Разделы портфолио">
+      <a href="#projects">Проекты</a>
+      <a href="https://github.com/YourEternalSovereign">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="shell" id="top">
+    <div class="frame">
+      <div class="hero" role="img" aria-label="Volodya Khomenko · Go Backend Developer. Дождливый неоновый город."></div>
+
+      <section class="about section" aria-labelledby="about">
+        <div>
+          <h1 id="about">Обо мне</h1>
+          <p>Меня зовут Володя. Учусь на программной инженерии в ИГЭУ. Основной язык — <strong>Go</strong>, также пишу на <strong>C++</strong>. Люблю строгие интерфейсы, ночную отладку и взаимное согласие между горутинами.</p>
+          <p>Интересуюсь тем, как бэкенд ведёт себя под нагрузкой и что происходит, когда часть системы перестаёт отвечать. Разбираюсь в сетевом взаимодействии, очередях и изоляции процессов. Некоторые идеи кажутся сомнительными ровно до первой успешной сборки.</p>
+        </div>
+        <img class="workspace" src="./assets/workspace.webp" alt="Рабочий стол на фоне ночного города" width="433" height="281">
+      </section>
+
+      <section class="section" aria-labelledby="focus">
+        <h2 id="focus">Технический фокус</h2>
+        <dl class="focus-grid">
+          <div><dt>Go Concurrency</dt><dd>Пулы воркеров, отмена через context, завершение дочерних процессов.</dd></div>
+          <div><dt>HTTP/2 и mTLS</dt><dd>HTTP/2 на Nginx и аутентификация по клиентским сертификатам для админки.</dd></div>
+          <div><dt>Transactional Outbox</dt><dd>Запись посылки и события одной транзакцией, обработка повторной доставки.</dd></div>
+          <div><dt>Linux Sandbox</dt><dd>Изоляция через nsjail и лимиты ресурсов через cgroups v2.</dd></div>
+        </dl>
+        <h3 class="stack-heading">Инструменты</h3>
+        <ul class="toolkit" aria-label="Стек">
+          <li>Go</li><li>C++</li><li>REST API</li><li>PostgreSQL</li><li>Kafka</li><li>Redis</li><li>MySQL</li>
+          <li>Linux</li><li>Docker</li><li>Nginx</li><li>Git</li><li>GitHub Actions</li><li>Playwright</li><li>Prometheus</li><li>Grafana</li>
+        </ul>
+      </section>
+
+      <section class="section projects" aria-labelledby="projects">
+        <h2 id="projects">Проекты</h2>
+        <div class="project-grid">
+          <article class="project">
+            <h3>JudgeRigid</h3>
+            <p>Онлайн-судья для C++23 с отдельными этапами очереди, компиляции и тестов.</p>
+            <p>Посылка и событие сохраняются в PostgreSQL, затем Relay публикует событие в Kafka. Воркеры запускают проверку в nsjail с лимитами cgroups v2.</p>
+            <p class="flow">Go API → Outbox → Kafka → nsjail</p>
+          </article>
+          <article class="project">
+            <h3>Alic Online Judge</h3>
+            <p>Онлайн-судья для C++ с асинхронной очередью в Redis и результатами в MySQL.</p>
+            <p>Настраиваемый пул воркеров запускает посылки в Docker с лимитами. Повторные посылки обрабатываются с дедупликацией и TTL.</p>
+            <p class="flow">Go API → Redis → Docker → MySQL</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reliability" aria-labelledby="reliability">
+        <h2 id="reliability">Как проверяю надёжность</h2>
+        <p>В JudgeRigid проверяю остановку воркера, недоступность Kafka и PostgreSQL, повторную доставку, отмену во время выполнения и восстановление бэкапа.</p>
+        <p>В локальном прогоне с одним слотом и десятью одновременными посылками P95 ожидания составил <strong>3,64 с</strong>, P95 проверки — <strong>0,50 с</strong>. Замер выполнен на macOS arm64 с OrbStack.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <a href="https://t.me/theUniqPath">Telegram</a>
+    <a href="https://github.com/YourEternalSovereign?tab=repositories">Репозитории GitHub</a>
+  </footer>
+</body>
+</html>
